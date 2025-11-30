@@ -2,29 +2,76 @@
 
 FastAPI 项目 - AI助手服务
 
-## 🚀 快速部署（一键部署，获取链接）
+## 🚀 一键部署，获取可访问链接
 
-### 方式一：Render 部署（推荐，免费）
+### 📋 完整部署步骤（3 步完成）
 
-1. **点击此链接注册/登录 Render**：https://render.com
-2. **点击此链接直接导入项目**：https://dashboard.render.com/new
-3. 选择 "New Web Service"
-4. 连接你的 GitHub 仓库（如果没有，先推送代码到 GitHub）
-5. 使用以下配置：
+#### 步骤 1️⃣：创建 GitHub 仓库并推送代码
+
+👉 **点击创建新仓库**：https://github.com/new
+
+1. Repository name: `my-ai-mate`
+2. 选择 **Public**（免费部署需要）
+3. **不要**勾选 "Initialize with README"
+4. 点击 "Create repository"
+
+**然后在终端运行以下命令：**
+
+```bash
+cd /Users/dikuang/Work/Cursor_LF/AI_Project/my_ai_mate
+git init
+git add .
+git commit -m "Initial commit: FastAPI health check service"
+git branch -M main
+git remote add origin https://github.com/你的用户名/my-ai-mate.git
+git push -u origin main
+```
+
+（将 `你的用户名` 替换为你的 GitHub 用户名）
+
+---
+
+#### 步骤 2️⃣：部署到 Render（推荐，免费）
+
+👉 **直接点击这个链接开始部署**：https://dashboard.render.com/new
+
+**操作步骤：**
+1. 使用 GitHub 账号登录 Render
+2. 点击 "New" → "Web Service"
+3. 连接 GitHub 并选择 `my-ai-mate` 仓库
+4. 配置（大部分会自动填充）：
    - **Build Command**: `pip install -r requirements.txt`
    - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-6. 点击 "Create Web Service"
-7. 等待部署完成（约 2-3 分钟）
-8. 部署完成后，你会得到一个类似 `https://my-ai-mate-api.onrender.com` 的链接
+5. 点击 "Create Web Service"
+6. 等待 2-3 分钟部署完成
+7. **获取你的链接** 🎉（类似：`https://my-ai-mate-api.onrender.com`）
 
-### 方式二：Railway 部署（推荐，免费额度）
+---
 
-1. **点击此链接注册/登录 Railway**：https://railway.app
-2. **点击此链接创建新项目**：https://railway.app/new
-3. 选择 "Deploy from GitHub repo"
-4. 选择你的仓库
-5. Railway 会自动检测配置并部署
-6. 部署完成后，点击服务获取公网链接
+#### 步骤 3️⃣：测试你的 API
+
+部署完成后，访问：
+- **健康检查**: `https://你的域名/health`
+- **API 文档**: `https://你的域名/docs`
+- **根路径**: `https://你的域名/`
+
+---
+
+### 🎯 备选方案：Railway 部署
+
+👉 **直接点击这个链接开始部署**：https://railway.app/new
+
+1. 使用 GitHub 账号登录
+2. 选择 "Deploy from GitHub repo"
+3. 选择你的仓库
+4. Railway 会自动部署
+5. 获取公网链接
+
+---
+
+### 📖 详细部署指南
+
+查看 [DEPLOY.md](./DEPLOY.md) 获取更详细的部署说明和故障排除。
 
 ### 方式三：本地运行
 

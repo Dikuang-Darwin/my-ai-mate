@@ -22,8 +22,8 @@ wheels/
 
 # Virtual Environment
 venv/
-env/
 ENV/
+env/
 .venv
 
 # IDE
@@ -33,11 +33,13 @@ ENV/
 *.swo
 *~
 
-# Environment variables
-.env
-.env.local
-
 # OS
 .DS_Store
 Thumbs.db
 
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
